@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b20">
+<title>For Chinni ♡ | A Little Garden of Happiness</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --mint:#9fffe0;
+  --pink:#ff9fca;
+  --gold:#ffe6a6;
+  --white:#f5fff9;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(23,180,140,.20),transparent 40%),
+    radial-gradient(ellipse at 85% 80%,rgba(207,75,153,.17),transparent 42%),
+    linear-gradient(135deg,#06171d,#102b2b 55%,#17172c);
+}
+
+button{font:inherit}
+
+#garden{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.glow{
+  position:absolute;
+  width:340px;height:340px;
+  border-radius:50%;
+  filter:blur(75px);
+  opacity:.24;
+  animation:glowMove 12s ease-in-out infinite alternate;
+}
+.glow.one{background:#16d9a5;top:-140px;left:-100px}
+.glow.two{background:#f45caa;right:-130px;bottom:-130px;animation-delay:-5s}
+.glow.three{background:#e8c66f;left:45%;top:55%;width:180px;height:180px;opacity:.12}
+
+@keyframes glowMove{
+  from{transform:translate(0,0) scale(.8)}
+  to{transform:translate(90px,60px) scale(1.3)}
+}
+
+.particle{
+  position:absolute;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:#b9ffe9;
+  box-shadow:0 0 12px #8affdc,0 0 25px #8affdc;
+  animation:floatParticle linear infinite;
+  opacity:.65;
+}
+
+@keyframes floatParticle{
+  0%{transform:translateY(110vh) scale(.3);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.6}
+  100%{transform:translateY(-15vh) scale(1.3);opacity:0}
+}
+
+.firefly{
+  position:absolute;
+  width:7px;height:7px;border-radius:50%;
+  background:#fff0a6;
+  box-shadow:0 0 15px 5px rgba(255,230,166,.45);
+  animation:firefly 5s ease-in-out infinite alternate;
+}
+
+@keyframes firefly{
+  from{transform:translate(0,0);opacity:.25}
+  to{transform:translate(35px,-45px);opacity:1}
+}
+
+.butterfly{
+  position:absolute;
+  font-size:25px;
+  filter:drop-shadow(0 0 12px #ff9fca);
+  animation:butterflyFly 11s ease-in-out infinite;
+}
+
+@keyframes butterflyFly{
+  0%{transform:translate(-10vw,20vh) rotate(-15deg)}
+  25%{transform:translate(25vw,-5vh) rotate(15deg)}
+  55%{transform:translate(55vw,16vh) rotate(-10deg)}
+  80%{transform:translate(85vw,-8vh) rotate(20deg)}
+  100%{transform:translate(110vw,10vh) rotate(-15deg)}
+}
+
+#app{
+  position:relative;
+  z-index:2;
+  isolation:isolate;
+  height:100vh;
+  height:100dvh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px 16px 14px;
+}
+
+.topline{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(440px,85%);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#c4e9dc;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  opacity:.8;
+  z-index:10;
+}
+
+.progress{
+  position:absolute;
+  top:51px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(440px,85%);
+  height:3px;
+  background:rgba(255,255,255,.12);
+  border-radius:20px;
+  overflow:hidden;
+  z-index:10;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:14.28%;
+  background:linear-gradient(90deg,var(--mint),var(--pink),var(--gold));
+  border-radius:20px;
+  transition:width .6s ease;
+  box-shadow:0 0 12px var(--mint);
+}
+
+.scene{
+  display:none;
+  width:min(680px,100%);
+  max-height:calc(100dvh - 125px);
+  overflow-y:auto;
+  scrollbar-width:none;
+  text-align:center;
+  padding:30px 24px;
+  border:1px solid rgba(198,255,233,.16);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  backdrop-filter:blur(22px);
+  box-shadow:0 25px 90px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1);
+  position:relative;
+  z-index:1;
+  pointer-events:auto;
+}
+
+.scene::-webkit-scrollbar{display:none}
+.scene.active{display:block}
+
+.scene.enter{
+  animation:liquidReveal .8s cubic-bezier(.2,.85,.2,1) both;
+}
+
+.scene.leave{
+  pointer-events:none;
+  animation:liquidDisappear .3s ease-in both;
+}
+
+@keyframes liquidReveal{
+  0%{
+    opacity:0;
+    transform:scale(.72) translateY(35px);
+    filter:blur(18px);
+    clip-path:inset(45% 45% 45% 45% round 50%);
+  }
+  55%{
+    opacity:1;
+    clip-path:inset(-5% -5% -5% -5% round 35%);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1) translateY(0);
+    filter:blur(0);
+    clip-path:inset(0 0 0 0 round 30px);
+  }
+}
+
+@keyframes liquidDisappear{
+  to{opacity:0;transform:scale(.94);filter:blur(10px)}
+}
+
+.eyebrow{
+  color:var(--mint);
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+}
+
+h1{
+  font-size:clamp(39px,8vw,68px);
+  line-height:1.08;
+  background:linear-gradient(100deg,#fff,#aaffdf 45%,#ffc2dc 80%,#ffe7a9);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+h2{
+  font-size:clamp(27px,5vw,40px);
+  line-height:1.2;
+  margin-bottom:15px;
+}
+
+p{
+  color:#d3e9e0;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.name{
+  color:var(--pink);
+  text-shadow:0 0 28px rgba(255,159,202,.55);
+}
+
+.subtext{
+  max-width:470px;
+  margin:18px auto 0;
+}
+
+.tag{
+  display:inline-block;
+  margin-top:22px;
+  padding:9px 16px;
+  border-radius:30px;
+  border:1px solid rgba(159,255,224,.25);
+  color:#c8ffe9;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.hero-flower{
+  font-size:75px;
+  margin:6px 0 17px;
+  display:inline-block;
+  filter:drop-shadow(0 0 25px rgba(255,159,202,.45));
+  animation:bloom 4s ease-in-out infinite;
+}
+
+@keyframes bloom{
+  0%,100%{transform:rotate(-7deg) scale(.9)}
+  50%{transform:rotate(8deg) scale(1.12)}
+}
+
+.quote-card{
+  max-width:510px;
+  margin:22px auto;
+  padding:25px 22px;
+  border-radius:22px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 10px 35px rgba(0,0,0,.12);
+  cursor:pointer;
+}
+
+.quote-mark{
+  color:var(--pink);
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  line-height:.8;
+}
+
+.quote-card p{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(17px,3.5vw,22px);
+  color:#f6fff9;
+  line-height:1.65;
+  margin-top:12px;
+  transition:.3s;
+}
+
+.quote-dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:15px;
+}
+
+.quote-dots span{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:rgba(255,255,255,.25);
+}
+
+.quote-dots span.active{
+  background:var(--mint);
+  box-shadow:0 0 10px var(--mint);
+}
+
+.quiz-count{
+  color:var(--mint);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.quiz-question{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,4vw,25px);
+  line-height:1.4;
+  margin:8px auto 20px;
+  max-width:500px;
+}
+
+.answers{
+  display:grid;
+  gap:10px;
+  max-width:480px;
+  margin:auto;
+}
+
+.answer{
+  cursor:pointer;
+  text-align:left;
+  color:#e9fff5;
+  padding:13px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);
+  transition:.25s ease;
+  font-size:13px;
+}
+
+.answer:hover{
+  transform:translateY(-2px);
+  border-color:var(--mint);
+  background:rgba(159,255,224,.10);
+}
+
+.answer.selected{
+  background:rgba(159,255,224,.15);
+  border-color:var(--mint);
+  box-shadow:0 0 18px rgba(159,255,224,.12);
+}
+
+.answer.correct{
+  border-color:#9dffbd;
+  background:rgba(80,255,155,.13);
+}
+
+.answer.wrong{border-color:#ff9fca}
+
+.quiz-feedback{
+  min-height:23px;
+  color:var(--gold);
+  font-size:12px;
+  margin-top:12px;
+}
+
+.letter{
+  text-align:left;
+  max-width:510px;
+  margin:20px auto 0;
+  padding:24px;
+  border-radius:20px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.13);
+}
+
+.letter p{margin-bottom:13px}
+
+.letter .sign{
+  color:var(--pink);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  margin-top:18px;
+}
+
+.gift-wrap{
+  width:150px;
+  height:145px;
+  margin:25px auto;
+  position:relative;
+  cursor:pointer;
+  filter:drop-shadow(0 15px 25px rgba(255,110,174,.2));
+  transition:transform .3s;
+}
+
+.gift-wrap:hover{transform:scale(1.07) rotate(-3deg)}
+
+.gift-box{
+  position:absolute;
+  bottom:0;
+  left:10px;
+  width:130px;
+  height:90px;
+  background:linear-gradient(135deg,#ff9fca,#db5c9d);
+  border-radius:8px 8px 16px 16px;
+  box-shadow:inset -8px -8px 0 rgba(110,24,75,.12);
+}
+
+.gift-box:before{
+  content:"";
+  position:absolute;
+  left:52px;
+  top:0;
+  width:25px;
+  height:100%;
+  background:#ffe7a6;
+}
+
+.gift-lid{
+  position:absolute;
+  width:150px;
+  height:25px;
+  left:0;
+  top:38px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#ffc0dd,#ed73b0);
+  transform-origin:10% 90%;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid:before,.gift-lid:after{
+  content:"";
+  position:absolute;
+  width:35px;
+  height:25px;
+  border:7px solid #ffe7a6;
+  border-radius:50% 50% 0 50%;
+  top:-26px;
+}
+
+.gift-lid:before{left:38px;transform:rotate(25deg)}
+.gift-lid:after{right:38px;transform:scaleX(-1) rotate(25deg)}
+
+.gift-wrap.open .gift-lid{
+  transform:translate(-18px,-50px) rotate(-25deg);
+}
+
+.gift-message{
+  display:none;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  line-height:1.5;
+}
+
+.gift-message.show{
+  display:block;
+  animation:softPop .8s ease both;
+}
+
+@keyframes softPop{
+  from{opacity:0;transform:scale(.7) translateY(15px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:26px auto;
+}
+
+.timebox{
+  min-width:68px;
+  padding:15px 9px;
+  border:1px solid rgba(159,255,224,.2);
+  background:rgba(159,255,224,.06);
+  border-radius:15px;
+}
+
+.timebox strong{
+  display:block;
+  font-size:clamp(23px,5vw,34px);
+  color:var(--mint);
+  font-weight:600;
+}
+
+.timebox span{
+  font-size:9px;
+  letter-spacing:1px;
+  color:#d2e7dd;
+  text-transform:uppercase;
+}
+
+.final-heart{
+  font-size:75px;
+  margin:15px 0;
+  display:inline-block;
+  animation:heartBeat 1.7s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,159,202,.6));
+}
+
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.15)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.1)}
+}
+
+.signature{
+  margin-top:25px;
+  color:var(--pink);
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+}
+
+.sparkle{
+  position:absolute;
+  color:#ffe8a8;
+  animation:sparkle 3s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes sparkle{
+  0%,100%{opacity:.15;transform:scale(.7) rotate(0)}
+  50%{opacity:1;transform:scale(1.3) rotate(90deg)}
+}
+
+.navigation{
+  position:absolute;
+  bottom:17px;
+  left:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:0 12px;
+  z-index:100;
+  pointer-events:auto;
+}
+
+.nav-btn{
+  position:relative;
+  z-index:101;
+  border:1px solid rgba(159,255,224,.3);
+  background:rgba(255,255,255,.07);
+  color:#eafff5;
+  padding:11px 22px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:12px;
+  letter-spacing:.5px;
+  transition:.25s;
+  backdrop-filter:blur(10px);
+  pointer-events:auto;
+  touch-action:manipulation;
+}
+
+.nav-btn:hover{
+  background:rgba(159,255,224,.16);
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(159,255,224,.15);
+}
+
+.nav-btn.primary{
+  background:linear-gradient(100deg,#8beacb,#f3a4cc);
+  color:#09251f;
+  border:0;
+  font-weight:700;
+}
+
+.nav-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+  pointer-events:none;
+}
+
+.screen-label{
+  color:#b9d8cd;
+  font-size:10px;
+  letter-spacing:1px;
+  min-width:42px;
+}
+
+@media(max-width:520px){
+  #app{padding:70px 12px 72px}
+  .scene{
+    padding:26px 17px;
+    border-radius:24px;
+    max-height:calc(100dvh - 150px);
+  }
+  .topline{top:15px}
+  .progress{top:43px}
+  .navigation{bottom:12px}
+  .nav-btn{padding:10px 17px}
+  .countdown{gap:6px}
+  .timebox{min-width:58px;padding:12px 5px}
+  .letter{padding:18px}
+  .hero-flower{font-size:62px}
+}
+
+@media(max-height:650px){
+  .scene{
+    padding-top:18px;
+    padding-bottom:18px;
+    max-height:calc(100dvh - 112px);
+  }
+  .hero-flower{font-size:48px;margin:0 0 8px}
+  .quote-card{margin:12px auto;padding:16px}
+  .letter{margin-top:10px;padding:15px}
+  .gift-wrap{margin:12px auto;transform:scale(.8)}
+  .countdown{margin:14px auto}
+}
+</style>
+</head>
+
+<body>
+
+<div id="garden">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+</div>
+
+<div id="app">
+
+  <div class="topline">
+    <span>✦ A little surprise</span>
+    <span>For Chinni ♡</span>
+  </div>
+
+  <div class="progress">
+    <span id="progressBar"></span>
+  </div>
+
+  <!-- SCREEN 1 -->
+  <section class="scene active" id="screen0">
+    <div class="eyebrow">A garden made of happy moments</div>
+    <div class="hero-flower">🌷</div>
+    <h1>Welcome to<br><span class="name">Chinni's</span><br>Little Garden</h1>
+    <p class="subtext">
+      Some people make ordinary days feel a little brighter.
+      Today, this tiny magical garden is all about celebrating one of them.
+    </p>
+    <div class="tag">A LITTLE HAPPINESS, JUST FOR YOU ✨</div>
+    <div class="sparkle" style="top:15%;left:12%">✦</div>
+    <div class="sparkle" style="top:20%;right:12%;animation-delay:1s">✧</div>
+  </section>
+
+  <!-- SCREEN 2 -->
+  <section class="scene" id="screen1">
+    <div class="eyebrow">Little reminders</div>
+    <h2>Flowers of Friendship</h2>
+    <div class="quote-card" id="quoteCard">
+      <div class="quote-mark">“</div>
+      <p id="quoteText">
+        A kind word at the right moment can make even an ordinary day feel special.
+      </p>
+      <div class="quote-dots" id="quoteDots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <p>Tap the quote to discover another little thought. ♡</p>
+  </section>
+
+  <!-- SCREEN 3 -->
+  <section class="scene" id="screen2">
+    <div class="eyebrow">A tiny friendship challenge</div>
+    <h2>How Well Do You Know Me?</h2>
+    <div class="quiz-count" id="quizCount">QUESTION 1 OF 3</div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-feedback" id="quizFeedback">
+      Choose the answer you think fits best ♡
+    </div>
+  </section>
+
+  <!-- SCREEN 4 -->
+  <section class="scene" id="screen3">
+    <div class="eyebrow">A little note from Nani</div>
+    <h2>Something I Want You to Know</h2>
+    <div class="letter">
+      <p>Hey Chinni,</p>
+      <p>
+        I hope you always give yourself the same kindness that you give
+        to the people around you. You deserve peaceful days, genuine smiles
+        and people who understand your heart.
+      </p>
+      <p>
+        Never feel pressured to have everything figured out.
+        Take your time, make choices that feel right to you,
+        and don't forget to look after yourself.
+      </p>
+      <p>
+        And please, eat on time! Your health matters more than you think.
+        Whenever life gets a little difficult, remember that you can always talk to me.
+      </p>
+      <p>
+        I'm wishing you more confidence, more happiness and countless beautiful moments ahead.
+      </p>
+      <div class="sign">Your Best Friend, Nani ♡</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 -->
+  <section class="scene" id="screen4">
+    <div class="eyebrow">Something is waiting</div>
+    <h2>A Tiny Gift for You</h2>
+    <p>Tap the gift and see what this little garden has hidden.</p>
+
+    <div class="gift-wrap" id="giftWrap">
+      <div class="gift-box"></div>
+      <div class="gift-lid"></div>
+    </div>
+
+    <button class="nav-btn primary" id="giftButton" type="button">
+      Open Your Gift ♡
+    </button>
+
+    <div class="gift-message" id="giftMessage">
+      You are a little sunshine in this friendship! ☀️<br>
+      Keep blooming, keep smiling, and never stop being you. 🌸
+    </div>
+    <p id="giftHint" style="font-size:11px;margin-top:10px;color:#b8d9ce">
+      A little surprise is just one tap away ♡
+    </p>
+  </section>
+
+  <!-- SCREEN 6 -->
+  <section class="scene" id="screen5">
+    <div class="eyebrow">The special day is getting closer</div>
+    <h2>Counting Down to Your Birthday</h2>
+    <div class="hero-flower" style="font-size:54px">🎂</div>
+    <p>Every second brings us closer to celebrating you!</p>
+
+    <div class="countdown">
+      <div class="timebox">
+        <strong id="days">00</strong>
+        <span>Days</span>
+      </div>
+      <div class="timebox">
+        <strong id="hours">00</strong>
+        <span>Hours</span>
+      </div>
+      <div class="timebox">
+        <strong id="minutes">00</strong>
+        <span>Minutes</span>
+      </div>
+      <div class="timebox">
+        <strong id="seconds">00</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+
+    <p style="color:var(--pink)">26 December 2026 ♡</p>
+  </section>
+
+  <!-- SCREEN 7 - ADVANCE BIRTHDAY FINALE -->
+  <section class="scene" id="screen6">
+    <div class="eyebrow">A special wish, sent a little early</div>
+
+    <div class="final-heart">💗</div>
+
+    <h1>Advance Happy<br>
+      <span class="name">Birthday, Chinni!</span>
+    </h1>
+
+    <p class="subtext">
+      Your special day is getting closer! I hope your birthday brings
+      endless happiness, beautiful surprises, peaceful moments and
+      everything your heart wishes for.
+    </p>
+
+    <div class="tag">
+      26 DECEMBER 2026 • YOUR SPECIAL DAY ✨
+    </div>
+
+    <div class="signature">Your Best Friend, Nani ♡</div>
+
+    <p style="margin-top:18px;color:#a9d7c7;font-size:13px">
+      This is only the beginning of your birthday celebrations! 🎂
+    </p>
+  </section>
+
+  <!-- NAVIGATION -->
+  <div class="navigation">
+    <button class="nav-btn" id="backBtn" type="button">← Back</button>
+    <span class="screen-label" id="screenLabel">01 / 07</span>
+    <button class="nav-btn primary" id="nextBtn" type="button">Let's Go →</button>
+  </div>
+
+</div>
+
+<script>
+/* FLOATING GARDEN EFFECTS */
+
+const garden=document.getElementById('garden');
+
+for(let i=0;i<32;i++){
+  const p=document.createElement('span');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(8+Math.random()*13)+'s';
+  p.style.animationDelay=(-Math.random()*18)+'s';
+
+  const size=2+Math.random()*4;
+  p.style.width=size+'px';
+  p.style.height=size+'px';
+
+  garden.appendChild(p);
+}
+
+for(let i=0;i<9;i++){
+  const f=document.createElement('span');
+  f.className='firefly';
+  f.style.left=Math.random()*100+'%';
+  f.style.top=Math.random()*100+'%';
+  f.style.animationDelay=(-Math.random()*5)+'s';
+  garden.appendChild(f);
+}
+
+for(let i=0;i<3;i++){
+  const b=document.createElement('span');
+  b.className='butterfly';
+  b.textContent='🦋';
+  b.style.top=(15+i*25)+'%';
+  b.style.animationDelay=(-i*4)+'s';
+  b.style.animationDuration=(12+i*2)+'s';
+  garden.appendChild(b);
+}
+
+/* NAVIGATION */
+
+let current=0;
+const total=7;
+let navigating=false;
+
+const screens=[...document.querySelectorAll('.scene')];
+
+const backBtn=document.getElementById('backBtn');
+const nextBtn=document.getElementById('nextBtn');
+
+function updateNav(){
+  document.getElementById('progressBar').style.width=
+    ((current+1)/total*100)+'%';
+
+  document.getElementById('screenLabel').textContent=
+    String(current+1).padStart(2,'0')+' / 07';
+
+  backBtn.disabled=current===0 || navigating;
+  nextBtn.disabled=navigating;
+
+  if(current===0){
+    nextBtn.textContent="Let's Go →";
+  }else if(current===2){
+    nextBtn.textContent=
+      quizIndex<questions.length-1
+      ?'Next Question →'
+      :'Finish Quiz →';
+  }else if(current===6){
+    nextBtn.textContent='Start Again ↺';
+  }else{
+    nextBtn.textContent='Continue →';
+  }
+}
+
+function showScreen(next){
+  if(navigating || next<0 || next>=total)return;
+
+  navigating=true;
+  updateNav();
+
+  const oldScreen=screens[current];
+  const newScreen=screens[next];
+
+  oldScreen.classList.remove('enter');
+  oldScreen.classList.add('leave');
+
+  setTimeout(()=>{
+    oldScreen.classList.remove('active','leave');
+    current=next;
+
+    newScreen.classList.add('active');
+    newScreen.classList.remove('leave','enter');
+
+    void newScreen.offsetWidth;
+    newScreen.classList.add('enter');
+
+    navigating=false;
+    updateNav();
+  },320);
+}
+
+function goNext(){
+  if(navigating)return;
+
+  if(current===2){
+    if(selectedAnswer===null){
+      document.getElementById('quizFeedback').textContent=
+        'Choose an answer before continuing ♡';
+      return;
+    }
+
+    if(quizIndex<questions.length-1){
+      quizIndex++;
+      selectedAnswer=null;
+      renderQuiz();
+      updateNav();
+      return;
+    }
+  }
+
+  if(current===6){
+    quizIndex=0;
+    selectedAnswer=null;
+    renderQuiz();
+    showScreen(0);
+    return;
+  }
+
+  showScreen(current+1);
+}
+
+function goBack(){
+  if(navigating)return;
+
+  if(current===2 && quizIndex>0){
+    quizIndex--;
+    selectedAnswer=null;
+    renderQuiz();
+    updateNav();
+    return;
+  }
+
+  showScreen(current-1);
+}
+
+backBtn.addEventListener('click',goBack);
+nextBtn.addEventListener('click',goNext);
+
+/* FRIENDSHIP QUOTES */
+
+const quotes=[
+  "A kind word at the right moment can make even an ordinary day feel special.",
+  "True friendship gives you space to grow and a reason to smile along the way.",
+  "May you always find a little magic in the simple things that make you happy."
+];
+
+let quoteIndex=0;
+
+function changeQuote(){
+  quoteIndex=(quoteIndex+1)%quotes.length;
+
+  const text=document.getElementById('quoteText');
+  text.style.opacity=0;
+  text.style.transform='translateY(10px)';
+
+  setTimeout(()=>{
+    text.textContent=quotes[quoteIndex];
+    text.style.opacity=1;
+    text.style.transform='translateY(0)';
+
+    document.querySelectorAll('#quoteDots span')
+      .forEach((dot,i)=>{
+        dot.classList.toggle('active',i===quoteIndex);
+      });
+  },250);
+}
+
+document.getElementById('quoteCard')
+  .addEventListener('click',changeQuote);
+
+/* FRIENDSHIP QUIZ */
+
+const questions=[
+  {
+    q:"When a plan doesn't work out, what would I encourage you to do?",
+    a:[
+      "Give yourself time and try a new way",
+      "Give up on everything",
+      "Blame yourself for it"
+    ],
+    correct:0
+  },
+  {
+    q:"Which kind of moment deserves to be celebrated?",
+    a:[
+      "Only huge achievements",
+      "The small wins along the way too",
+      "Only perfect days"
+    ],
+    correct:1
+  },
+  {
+    q:"What is something I hope you never lose?",
+    a:[
+      "Your ability to be yourself",
+      "Your habit of comparing yourself",
+      "Your fear of trying"
+    ],
+    correct:0
+  }
+];
+
+let quizIndex=0;
+let selectedAnswer=null;
+
+function renderQuiz(){
+  const q=questions[quizIndex];
+
+  document.getElementById('quizCount').textContent=
+    'QUESTION '+(quizIndex+1)+' OF '+questions.length;
+
+  document.getElementById('quizQuestion').textContent=q.q;
+
+  document.getElementById('quizFeedback').textContent=
+    'Choose the answer you think fits best ♡';
+
+  const area=document.getElementById('answers');
+  area.innerHTML='';
+
+  q.a.forEach((answer,index)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='answer';
+    btn.textContent=answer;
+
+    btn.addEventListener('click',()=>{
+      chooseAnswer(index);
+    });
+
+    area.appendChild(btn);
+  });
+
+  updateNav();
+}
+
+function chooseAnswer(index){
+  selectedAnswer=index;
+
+  const q=questions[quizIndex];
+  const buttons=document.querySelectorAll('.answer');
+
+  buttons.forEach((btn,i)=>{
+    btn.classList.remove('selected','correct','wrong');
+    if(i===index)btn.classList.add('selected');
+  });
+
+  if(index===q.correct){
+    buttons[index].classList.add('correct');
+    document.getElementById('quizFeedback').textContent=
+      "That's the one! You know me well! ✨";
+  }else{
+    buttons[index].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    document.getElementById('quizFeedback').textContent=
+      'A sweet try! The best answer is highlighted. ♡';
+  }
+}
+
+/* GIFT REVEAL */
+
+let giftOpened=false;
+
+function openGift(){
+  if(giftOpened)return;
+
+  giftOpened=true;
+
+  document.getElementById('giftWrap').classList.add('open');
+  document.getElementById('giftButton').disabled=true;
+  document.getElementById('giftButton').textContent='Gift Opened ♡';
+
+  setTimeout(()=>{
+    document.getElementById('giftMessage')
+      .classList.add('show');
+
+    document.getElementById('giftHint').style.display='none';
+
+    burst();
+  },550);
+}
+
+document.getElementById('giftWrap')
+  .addEventListener('click',openGift);
+
+document.getElementById('giftButton')
+  .addEventListener('click',openGift);
+
+function burst(){
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');
+
+    s.textContent=['✦','♡','✨','🌸'][i%4];
+    s.style.position='fixed';
+    s.style.left='50%';
+    s.style.top='50%';
+    s.style.zIndex='200';
+    s.style.pointerEvents='none';
+    s.style.color=['#ffb4d6','#b2ffe6','#ffe8a8'][i%3];
+    s.style.fontSize=(12+Math.random()*16)+'px';
+
+    document.body.appendChild(s);
+
+    const angle=Math.PI*2*i/28;
+    const distance=70+Math.random()*170;
+    const x=Math.cos(angle)*distance;
+    const y=Math.sin(angle)*distance;
+
+    s.animate([
+      {
+        transform:'translate(-50%,-50%) scale(.3)',
+        opacity:1
+      },
+      {
+        transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(1.3)`,
+        opacity:0
+      }
+    ],{
+      duration:1200+Math.random()*500,
+      easing:'cubic-bezier(.1,.8,.2,1)'
+    });
+
+    setTimeout(()=>s.remove(),1800);
+  }
+}
+
+/* BIRTHDAY COUNTDOWN */
+
+function updateCountdown(){
+  const target=
+    new Date('2026-12-26T00:00:00+05:30').getTime();
+
+  let diff=Math.max(0,target-Date.now());
+
+  const d=Math.floor(diff/86400000);
+  diff%=86400000;
+
+  const h=Math.floor(diff/3600000);
+  diff%=3600000;
+
+  const m=Math.floor(diff/60000);
+  const s=Math.floor((diff%60000)/1000);
+
+  document.getElementById('days').textContent=
+    String(d).padStart(2,'0');
+
+  document.getElementById('hours').textContent=
+    String(h).padStart(2,'0');
+
+  document.getElementById('minutes').textContent=
+    String(m).padStart(2,'0');
+
+  document.getElementById('seconds').textContent=
+    String(s).padStart(2,'0');
+}
+
+/* INITIALIZE */
+
+renderQuiz();
+updateCountdown();
+updateNav();
+
+setInterval(updateCountdown,1000);
+
+</script>
+</body>
+</html>
